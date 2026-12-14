@@ -1149,3 +1149,165 @@ button:focus-visible {
   }
 
 }
+
+/* =========================================================
+   FUERA DEL TALLER — ART WEEK
+   ========================================================= */
+
+.aw {
+  padding-block: clamp(45px, 6vw, 90px);
+  border-top: 1px solid var(--line);
+}
+
+/* TÍTULO Y FECHA */
+
+.aw-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.aw-head h2 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(32px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.aw-head span {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+}
+
+/* GALERÍA MOSAICO */
+
+.aw-wall {
+  --gap: clamp(10px, 1.5vw, 22px);
+  display: grid;
+  grid-template-columns: 1fr 1.38fr 1.08fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.aw-wall > div {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+/* COLUMNA IZQUIERDA */
+
+.aw-wall > div:first-child {
+  padding-top: 44%;
+}
+
+/* COLUMNA CENTRAL */
+
+.aw-wall > div:nth-child(2) > :last-child {
+  width: 78%;
+}
+
+/* COLUMNA DERECHA */
+
+.aw-wall > div:last-child {
+  padding-top: 13%;
+}
+
+/* FOTOGRAFÍAS */
+
+.aw-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: opacity 0.4s var(--ease);
+}
+
+.aw-wall img:hover {
+  opacity: 0.92;
+}
+
+/* TEXTO INFERIOR — TRAYECTORIA */
+
+.aw > p {
+  max-width: 680px;
+  margin: clamp(35px, 5vw, 65px) auto 0;
+  padding: 0 15px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* =========================================================
+   RESPONSIVE — CELULAR
+   ========================================================= */
+
+@media (max-width: 680px) {
+
+  .aw {
+    padding-block: 45px;
+  }
+
+  .aw-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .aw-head h2 {
+    font-size: 34px;
+    letter-spacing: -0.045em;
+  }
+
+  .aw-head span {
+    font-size: 10px;
+  }
+
+  .aw-wall {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .aw-wall > div {
+    gap: 12px;
+  }
+
+  .aw-wall > div:first-child {
+    padding-top: 23%;
+  }
+
+  .aw-wall > div:nth-child(2) > :last-child {
+    width: 100%;
+  }
+
+  .aw-wall > div:last-child {
+    padding: 0;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .aw > p {
+    margin-top: 32px;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+}
